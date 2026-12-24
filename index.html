@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5c900">
+<title>Keeta Driver Pro</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#17212b;--muted:#687585;--line:#e4e9ef;--yellow:#f5c900;--navy:#172633;--green:#16845b;--red:#b83c3c;--shadow:0 4px 18px #14212d0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.app{max-width:850px;margin:auto;padding:16px 13px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:5px 0 16px}.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:13px;background:var(--yellow);display:grid;place-items:center;font-size:21px;font-weight:900}.brand h1{font-size:20px;margin:0}.sub,.muted{font-size:12px;color:var(--muted)}.version{font-size:11px;border:1px solid var(--line);background:#fff;border-radius:30px;padding:7px 10px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--muted);padding:10px 13px;border-radius:11px;font-weight:700}nav button.active{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.page{display:none}.page.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:var(--shadow)}h2{font-size:17px;margin:0 0 4px}h3{font-size:14px;margin:0 0 7px}.hero{background:var(--navy);color:#fff;border:0;padding:18px}.hero .muted{color:#c4ced7}.big{font-size:32px;font-weight:850;margin:5px 0}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.stat{background:#f5f7f9;border:1px solid #edf0f3;border-radius:12px;padding:11px;min-width:0}.hero .stat{background:#263744;border-color:#3a4a56}.stat small{display:block;color:var(--muted);font-size:11px}.hero .stat small{color:#c4ced7}.stat strong{display:block;font-size:17px;margin-top:3px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.field{min-width:0}.field label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}.field input,.field select{width:100%;min-width:0;border:1px solid #d9e0e7;border-radius:10px;padding:11px 10px;background:#fff;color:var(--ink);font:inherit;font-size:15px}.field input:focus,.field select:focus{outline:2px solid #f5d94e;border-color:#c9a900}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--yellow);color:var(--ink);font-size:13px;font-weight:800;cursor:pointer}.btn.light{background:#edf1f5}.btn.dark{background:var(--navy);color:#fff}.btn.red{background:#f9e7e7;color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{background:#fff8dc;border:1px solid #f1e2a1;color:#665400;border-radius:11px;padding:10px 11px;font-size:12px;margin:10px 0}.rowline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.rowline:last-child{border:0}.rowline span{color:var(--muted)}.green{color:var(--green)}.entry{padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entrytop{display:flex;justify-content:space-between;gap:8px}.entry strong{font-size:14px}.empty{text-align:center;color:var(--muted);padding:18px;font-size:13px}.progress{height:8px;background:#edf0f3;border-radius:9px;overflow:hidden;margin:8px 0}.progress span{height:100%;display:block;background:var(--yellow);width:0}.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:11px;padding:16px 0}.divider{border:0;border-top:1px solid var(--line);margin:15px 0}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.app{padding-top:23px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand"><div class="logo">K</div><div><h1>Keeta Driver Pro</h1><div class="sub">Delivery income, shifts and vehicle costs</div></div></div><div class="version">VERSION 6.0</div></header>
+<nav>
+<button class="active" data-page="overview">Overview</button><button data-page="daily">Daily log</button><button data-page="performance">Reports</button><button data-page="vehicle">Vehicle costs</button><button data-page="backup">Backup</button>
+</nav>
+
+<section id="overview" class="page active">
+<div class="card hero"><div class="muted" id="periodLabel">THIS MONTH</div><div class="big" id="monthNet">AED 0.00</div><div class="muted">Net after fuel and daily expenses</div><div class="stats">
+<div class="stat"><small>Gross earnings</small><strong id="monthGross">AED 0.00</strong></div><div class="stat"><small>Orders completed</small><strong id="monthOrders">0</strong></div><div class="stat"><small>Working hours</small><strong id="monthHours">0.0 h</strong></div><div class="stat"><small>Kilometres driven</small><strong id="monthKm">0.0 km</strong></div>
+</div></div>
+<div class="card"><h2>Quick actions</h2><div class="actions"><button class="btn" onclick="newToday()">＋ Add / view today</button><button class="btn light" onclick="go('performance')">View reports</button></div></div>
+<div class="card"><h2>Recent activity</h2><div id="recent"></div></div>
+<div class="card"><h2>Monthly target</h2><div class="rowline"><span>Take-home progress</span><strong id="targetText">AED 0 / AED 5,000</strong></div><div class="progress"><span id="targetBar"></span></div><div class="muted">Change your target in Reports.</div></div>
+</section>
+
+<section id="daily" class="page">
+<div class="card">
+<div class="entrytop"><div><h2>Daily shift record</h2><div class="muted">Choose any date to create or edit its saved record.</div></div></div>
+<div class="grid">
+<div class="field"><label>Date</label><input id="date" type="date"></div><div class="field"><label>Orders completed</label><input id="orders" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>Total working / online hours</label><input id="hours" type="number" min="0" step=".1" value="0"></div>
+<div class="field"><label>Shift 1 — start odometer (km)</label><input id="startKm1" type="number" min="0" step=".1" placeholder="Start reading"></div>
+<div class="field"><label>Shift 1 — end odometer (km)</label><input id="endKm1" type="number" min="0" step=".1" placeholder="End reading"></div>
+<div class="field"><label>Shift 2 — start odometer (km)</label><input id="startKm2" type="number" min="0" step=".1" placeholder="Start reading"></div>
+<div class="field"><label>Shift 2 — end odometer (km)</label><input id="endKm2" type="number" min="0" step=".1" placeholder="End reading"></div>
+</div>
+<div class="notice">Each shift has its own odometer readings. Total kilometres are calculated from both shifts.</div>
+<div class="card"><h2>Odometer camera scanner</h2>
+<div class="muted">Use your laptop webcam or choose a dashboard photo. The app reads the odometer and lets you assign the reading to a shift.</div>
+<div class="actions"><button class="btn" type="button" onclick="startOdoCamera()">Open laptop camera</button><button class="btn light" type="button" onclick="$('odoPhoto').click()">Choose odometer photo</button></div>
+<input id="odoPhoto" type="file" accept="image/*" capture="environment" class="hidden" onchange="readOdoImage(event)">
+<video id="odoVideo" class="hidden" autoplay playsinline style="width:100%;max-height:300px;border-radius:12px;background:#111;margin-top:10px"></video>
+<canvas id="odoCanvas" class="hidden"></canvas>
+<div class="actions"><button id="odoCapture" class="btn hidden" type="button" onclick="captureOdo()">Take photo</button><button id="odoStop" class="btn light hidden" type="button" onclick="stopOdoCamera()">Close camera</button></div>
+<div id="odoStatus" class="notice">Camera/OCR works in a modern browser. Check the detected number before saving.</div>
+<div class="grid">
+<div class="field"><label>Detected odometer (km) — verify</label><input id="odoDetected" type="number" min="0" step=".1" placeholder="Detected reading"></div>
+<div class="field"><label>Apply reading to</label><select id="odoTarget"><option value="startKm1">Shift 1 start</option><option value="endKm1">Shift 1 end</option><option value="startKm2">Shift 2 start</option><option value="endKm2">Shift 2 end</option></select></div>
+</div>
+<button class="btn" type="button" onclick="applyOdoReading()">Use this odometer reading</button>
+</div>
+
+</div>
+
+<div class="card"><h2>Keeta earnings breakdown</h2><div class="muted">Enter the amounts from Keeta Statistics for this date.</div><div class="grid">
+<div class="field"><label>Delivery fees (AED)</label><input id="delivery" type="number" step=".01" value="0"></div>
+<div class="field"><label>Distance surcharge (AED)</label><input id="distanceSurcharge" type="number" step=".01" value="0"></div>
+<div class="field"><label>Service fee adjustment (AED)</label><input id="serviceAdjustment" type="number" step=".01" value="0"></div>
+<div class="field"><label>Attendance incentive (AED)</label><input id="attendance" type="number" step=".01" value="0"></div>
+<div class="field"><label>Experience incentive (AED)</label><input id="experience" type="number" step=".01" value="0"></div>
+<div class="field"><label>Tips (AED)</label><input id="tips" type="number" step=".01" value="0"></div>
+<div class="field"><label>Activity rewards / others (AED)</label><input id="rewards" type="number" step=".01" value="0"></div>
+<div class="field"><label>Toll reimbursement (AED)</label><input id="tollReimbursement" type="number" step=".01" value="0"></div>
+<div class="field"><label>Other adjustment (AED)</label><input id="otherAdjustment" type="number" step=".01" value="0"></div>
+<div class="field"><label>Keeta deductions (AED)</label><input id="deductions" type="number" step=".01" value="0"></div>
+</div><div class="muted">Positive income adjustments are added. Keeta deductions are subtracted.</div></div>
+
+<div class="card"><h2>Fuel and daily expenses</h2><div class="grid">
+<div class="field"><label>Fuel economy (km per litre)</label><input id="economy" type="number" min=".1" step=".1" value="9"></div>
+<div class="field"><label>Fuel price (AED per litre)</label><input id="fuelPrice" type="number" min="0" step=".01" value="3.16"></div>
+<div class="field"><label>Parking (AED)</label><input id="parking" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Salik / tolls paid (AED)</label><input id="tolls" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Other daily expenses (AED)</label><input id="otherCost" type="number" min="0" step=".01" value="0"></div>
+</div><div class="muted">Fuel cost is automatically calculated from kilometres ÷ km/L × fuel price.</div></div>
+
+<div class="card"><h2>Daily result</h2><div class="stats">
+<div class="stat"><small>Gross earnings</small><strong id="calcGross">AED 0.00</strong></div>
+<div class="stat"><small>Total kilometres</small><strong id="calcKm">0.0 km</strong></div>
+<div class="stat"><small>Fuel cost</small><strong id="calcFuel">AED 0.00</strong></div>
+<div class="stat"><small>Other daily costs</small><strong id="calcOther">AED 0.00</strong></div>
+<div class="stat"><small>Keeta deductions</small><strong id="calcDeduct">AED 0.00</strong></div>
+<div class="stat"><small>Net after daily costs</small><strong class="green" id="calcNet">AED 0.00</strong></div>
+</div><div class="actions"><button class="btn" id="saveBtn" onclick="saveDay()">Save daily record</button><button class="btn light" onclick="clearForm()">Clear form</button></div><div class="muted" id="editStatus" style="margin-top:9px">Select a date to enter a record. Existing dates load automatically.</div></div>
+
+<div class="card"><h2>Saved daily records</h2><div class="muted">Every saved date is listed here. Tap Edit to open and change it.</div><div id="dailyHistory"></div></div>
+</section>
+
+<section id="performance" class="page">
+<div class="card"><h2>Monthly reports</h2><div class="grid"><div class="field"><label>Select month</label><input id="reportMonth" type="month"></div><div class="field"><label>Monthly net target (AED)</label><input id="targetProfit" type="number" min="0" step=".01" value="5000"></div></div><div id="report"></div></div>
+<div class="card"><h2>Keeta performance snapshot</h2><div class="muted">Optional statistics from the Keeta app. Saved separately from daily earnings.</div><div class="grid">
+<div class="field"><label>Completed orders</label><input id="pCompleted" type="number" min="0"></div><div class="field"><label>Acceptance rate (%)</label><input id="pAcceptance" type="number" min="0" max="100" step=".01"></div>
+<div class="field"><label>Completion rate (%)</label><input id="pCompletion" type="number" min="0" max="100" step=".01"></div><div class="field"><label>On-time rate (%)</label><input id="pOntime" type="number" min="0" max="100" step=".01"></div>
+<div class="field"><label>Valid attendance days</label><input id="pAttendanceDays" type="number" min="0"></div><div class="field"><label>Required days completed</label><input id="pRequiredDays" type="number" min="0"></div>
+<div class="field"><label>Monthly shift attendance (%)</label><input id="pShiftRate" type="number" min="0" max="100" step=".01"></div><div class="field"><label>Total online time (hours)</label><input id="pOnline" type="number" min="0" step=".1"></div>
+</div><button class="btn" onclick="savePerformance()">Save performance snapshot</button><div class="muted" id="performanceSaved" style="margin-top:8px"></div></div>
+</section>
+
+<section id="vehicle" class="page">
+<div class="card"><h2>Monthly vehicle reserve</h2><div class="muted">Optional monthly amounts allocated across recorded working days.</div><div class="grid">
+<div class="field"><label>Maintenance / repairs (AED)</label><input id="maintenance" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Tyres (AED)</label><input id="tyres" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Oil / service (AED)</label><input id="oil" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Insurance allocation (AED)</label><input id="insurance" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Registration allocation (AED)</label><input id="registration" type="number" min="0" step=".01" value="0"></div>
+</div><div class="rowline"><span>Total monthly vehicle reserve</span><strong id="vehicleTotal">AED 0.00</strong></div><button class="btn" onclick="saveVehicle()">Save vehicle costs</button></div>
+</section>
+
+<section id="backup" class="page">
+<div class="card"><h2>Backup and restore</h2><div class="notice">Your records are stored in this browser on this device. Download a backup before changing devices, clearing Safari data or reinstalling the app.</div>
+<div class="actions"><button class="btn" onclick="backup()">Download JSON backup</button><button class="btn light" onclick="exportCSV()">Export CSV</button></div>
+<div class="field"><label>Restore a previous Keeta Driver backup (.json)</label><input id="restoreFile" type="file" accept=".json,application/json" onchange="restoreBackup(event)"></div>
+<div class="divider"></div><h2>Import Keeta rider report</h2>
+<div class="notice">This imports a Keeta CSV or Excel-exported CSV file from your laptop. Keeta Driver Pro cannot read your private Keeta Rider account automatically; use an official report/export if your rider app or portal provides one. No Keeta password is requested.</div>
+<div class="field"><label>Choose Keeta CSV report</label><input id="keetaCsv" type="file" accept=".csv,text/csv"></div>
+<div class="actions"><button class="btn" type="button" onclick="importKeetaCSV()">Import CSV records</button><button class="btn light" type="button" onclick="downloadSampleCSV()">Download sample CSV format</button></div>
+<div id="importStatus" class="muted" style="margin-top:8px"></div>
+
+<div class="muted">This version reads the existing keetaRecords, keetaVehicle and keetaPerformance browser data and supports older JSON backup records.</div>
+<hr class="divider"><button class="btn red" onclick="deleteAll()">Delete all daily records</button></div>
+</section>
+<div class="foot">Keeta Driver Pro 6.0 · Personal tracking only · Not directly connected to Keeta</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const n=id=>{const v=Number($(id)?.value);return Number.isFinite(v)?v:0};
+const cash=v=>'AED '+(Number(v)||0).toFixed(2);
+const localISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const monthNow=localISO().slice(0,7);
+const incomeKeys=['delivery','distanceSurcharge','serviceAdjustment','attendance','experience','tips','rewards','tollReimbursement','otherAdjustment'];
+const dailyIds=['orders','hours','startKm1','endKm1','startKm2','endKm2',...incomeKeys,'deductions','economy','fuelPrice','parking','tolls','otherCost'];
+const vehicleKeys=['maintenance','tyres','oil','insurance','registration'];
+let records=[],vehicle={},performance={};
+function safeRead(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
+records=safeRead('keetaRecords',[]);
+vehicle=safeRead('keetaVehicle',{});
+performance=safeRead('keetaPerformance',{});
+if(!Array.isArray(records))records=[];
+records=records.map(migrateRecord).filter(r=>r.date).sort((a,b)=>a.date.localeCompare(b.date));
+function migrateRecord(r){
+ const s1=Number(r.startKm1??r.startKm??0),e1=Number(r.endKm1??r.endKm??0),s2=Number(r.startKm2??0),e2=Number(r.endKm2??0);
+ const km=Number(r.distance??(Math.max(0,e1-s1)+Math.max(0,e2-s2)));
+ const gross=Number(r.gross??incomeKeys.reduce((s,k)=>s+Number(r[k]||0),0));
+ const fuel=Number(r.fuel??(Number(r.economy)>0?km/Number(r.economy)*Number(r.fuelPrice??3.16):0));
+ const parking=Number(r.parking||0),tolls=Number(r.tolls||0),otherCost=Number(r.otherCost||0);
+ const expenses=Number(r.expenses??(fuel+parking+tolls+otherCost));
+ return {...r,startKm1:s1,endKm1:e1,startKm2:s2,endKm2:e2,distance:km,gross,deductions:Number(r.deductions||0),fuel,parking,tolls,otherCost,expenses,net:Number(r.net??(gross-Number(r.deductions||0)-expenses)),hours:Number(r.hours||0),orders:Number(r.orders||0)};
+}
+function persist(){localStorage.setItem('keetaRecords',JSON.stringify(records));localStorage.setItem('keetaVehicle',JSON.stringify(vehicle));localStorage.setItem('keetaPerformance',JSON.stringify(performance))}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));render();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function distanceForm(){return Math.max(0,n('endKm1')-n('startKm1'))+Math.max(0,n('endKm2')-n('startKm2'))}
+function grossForm(){return incomeKeys.reduce((s,k)=>s+n(k),0)}
+function fuelForm(){const economy=n('economy'),km=distanceForm();return economy>0?km/economy*n('fuelPrice'):0}
+function calculate(){
+ const gross=grossForm(),ded=n('deductions'),km=distanceForm(),fuel=fuelForm(),other=n('parking')+n('tolls')+n('otherCost'),net=gross-ded-fuel-other;
+ $('calcGross').textContent=cash(gross);$('calcKm').textContent=km.toFixed(1)+' km';$('calcFuel').textContent=cash(fuel);$('calcOther').textContent=cash(other);$('calcDeduct').textContent=cash(ded);$('calcNet').textContent=cash(net);
+ return {gross,ded,km,fuel,other,net};
+}
+dailyIds.forEach(id=>$(id).addEventListener('input',calculate));
+function blankForm(){dailyIds.forEach(id=>$(id).value=({economy:9,fuelPrice:3.16}[id]??0));}
+function clearForm(){blankForm();$('date').value=localISO();$('saveBtn').textContent='Save daily record';$('editStatus').textContent='New record for '+$('date').value+'.';calculate()}
+function loadDate(){
+ const date=$('date').value,r=records.find(x=>x.date===date);
+ if(r){loadRecord(date,false)}else{$('saveBtn').textContent='Save daily record';$('editStatus').textContent='New record for '+(date||'selected date')+'.';blankForm();calculate()}
+}
+function loadRecord(date,scroll=true){
+ const r=records.find(x=>x.date===date);if(!r){alert('No saved record found for this date.');return}
+ $('date').value=r.date;
+ const fields=['orders','hours','startKm1','endKm1','startKm2','endKm2',...incomeKeys,'deductions','parking','tolls','otherCost'];
+ fields.forEach(k=>$(k).value=Number(r[k]??0));
+ $('economy').value=Number(r.economy??9);$('fuelPrice').value=Number(r.fuelPrice??3.16);
+ $('saveBtn').textContent='Update saved record';$('editStatus').textContent='Editing saved record: '+date+'. Save to update this same date; no duplicate will be created.';
+ calculate();go('daily');if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+$('date').addEventListener('change',loadDate);
+function saveDay(){
+ const date=$('date').value;if(!date){alert('Please select a date.');return}
+ const s1=n('startKm1'),e1=n('endKm1'),s2=n('startKm2'),e2=n('endKm2');
+ if((e1>0&&e1<s1)||(e2>0&&e2<s2)){alert('An ending odometer cannot be lower than its starting odometer.');return}
+ const c=calculate(),r={date,orders:n('orders'),hours:n('hours'),startKm1:s1,endKm1:e1,startKm2:s2,endKm2:e2,startKm:s1||s2,endKm:e2||e1,distance:c.km,gross:c.gross,deductions:c.ded,economy:n('economy'),fuelPrice:n('fuelPrice'),fuel:c.fuel,parking:n('parking'),tolls:n('tolls'),otherCost:n('otherCost'),expenses:c.fuel+c.other,net:c.net};
+ incomeKeys.forEach(k=>r[k]=n(k));
+ const existed=records.some(x=>x.date===date);
+ records=records.filter(x=>x.date!==date);records.push(r);records.sort((a,b)=>a.date.localeCompare(b.date));persist();
+ $('saveBtn').textContent='Update saved record';$('editStatus').textContent='Saved '+date+'. You can edit this date again at any time.';
+ render();alert(existed?'Saved record updated successfully.':'Daily record saved successfully.');
+}
+function newToday(){$('date').value=localISO();loadDate();go('daily')}
+function sum(a,k){return a.reduce((s,r)=>s+(Number(r[k])||0),0)}
+function monthly(m){return records.filter(r=>(r.date||'').startsWith(m))}
+function reserveFor(a,m){const days=new Set(a.map(r=>r.date)).size,[y,mo]=m.split('-').map(Number),dim=new Date(y,mo,0).getDate();return dim?vehicleKeys.reduce((s,k)=>s+Number(vehicle[k]||0),0)/dim*days:0}
+function render(){
+ const m=$('reportMonth').value||monthNow,a=monthly(m),gross=sum(a,'gross'),km=sum(a,'distance'),orders=sum(a,'orders'),hours=sum(a,'hours'),fuel=sum(a,'fuel'),dailyOther=sum(a,'parking')+sum(a,'tolls')+sum(a,'otherCost'),ded=sum(a,'deductions'),reserve=reserveFor(a,m),net=gross-ded-fuel-dailyOther-reserve;
+ $('monthNet').textContent=cash(net);$('monthGross').textContent=cash(gross);$('monthOrders').textContent=orders;$('monthHours').textContent=hours.toFixed(1)+' h';$('monthKm').textContent=km.toFixed(1)+' km';$('periodLabel').textContent=m.toUpperCase()+' SUMMARY';
+ const target=Number($('targetProfit').value)||5000,pct=Math.max(0,Math.min(100,net/target*100));$('targetBar').style.width=pct+'%';$('targetText').textContent=cash(net)+' / '+cash(target);
+ $('recent').innerHTML=records.slice().reverse().slice(0,5).map(r=>`<div class="entry"><div class="entrytop"><strong>${r.date}</strong><strong class="green">${cash(r.net)}</strong></div><div class="muted">${r.orders} orders · ${Number(r.hours).toFixed(1)} hours · ${Number(r.distance).toFixed(1)} km · Fuel ${cash(r.fuel)}</div></div>`).join('')||'<div class="empty">No daily records saved yet.</div>';
+ $('report').innerHTML=`<div class="stats"><div class="stat"><small>Gross earnings</small><strong>${cash(gross)}</strong></div><div class="stat"><small>Total kilometres</small><strong>${km.toFixed(1)} km</strong></div><div class="stat"><small>Fuel cost</small><strong>${cash(fuel)}</strong></div><div class="stat"><small>Other daily costs</small><strong>${cash(dailyOther)}</strong></div></div><div class="rowline"><span>Keeta deductions</span><strong>${cash(ded)}</strong></div><div class="rowline"><span>Vehicle reserve allocation</span><strong>${cash(reserve)}</strong></div><div class="rowline"><span>Estimated net take-home</span><strong class="green">${cash(net)}</strong></div><div class="rowline"><span>Orders completed</span><strong>${orders}</strong></div><div class="rowline"><span>Average gross per order</span><strong>${cash(orders?gross/orders:0)}</strong></div><div class="rowline"><span>Average gross per working hour</span><strong>${cash(hours?gross/hours:0)}</strong></div><div class="rowline"><span>Days recorded</span><strong>${new Set(a.map(r=>r.date)).size}</strong></div>`;
+ $('dailyHistory').innerHTML=records.slice().reverse().map(r=>`<div class="entry"><div class="entrytop"><strong>${r.date}</strong><strong>${cash(r.net)}</strong></div><div class="muted">${r.orders} orders · ${Number(r.distance).toFixed(1)} km · Fuel ${cash(r.fuel)} · Gross ${cash(r.gross)}</div><div class="actions"><button class="btn light" type="button" onclick="loadRecord('${r.date}')">Edit this day</button></div></div>`).join('')||'<div class="empty">No saved days yet.</div>';
+ $('vehicleTotal').textContent=cash(vehicleKeys.reduce((s,k)=>s+Number(vehicle[k]||0),0));
+ if(performance.date){$('performanceSaved').textContent='Last snapshot saved: '+performance.date;['pCompleted','pAcceptance','pCompletion','pOntime','pAttendanceDays','pRequiredDays','pShiftRate','pOnline'].forEach(k=>$(k).value=performance[k]??'')}
+}
+function saveVehicle(){vehicle={};vehicleKeys.forEach(k=>vehicle[k]=n(k));persist();render();alert('Vehicle costs saved.')}
+function savePerformance(){performance={date:localISO()};['pCompleted','pAcceptance','pCompletion','pOntime','pAttendanceDays','pRequiredDays','pShiftRate','pOnline'].forEach(k=>performance[k]=n(k));persist();render();$('performanceSaved').textContent='Performance snapshot saved: '+performance.date;alert('Performance snapshot saved.')}
+function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function backup(){download('keeta-driver-pro-v5-backup.json',JSON.stringify({version:5,records,vehicle,performance},null,2),'application/json')}
+function exportCSV(){const keys=['date','orders','hours','startKm1','endKm1','startKm2','endKm2','distance','gross','deductions','fuel','parking','tolls','otherCost','expenses','net',...incomeKeys];const csv=[keys.join(','),...records.map(r=>keys.map(k=>JSON.stringify(r[k]??'')).join(','))].join('\r\n');download('keeta-driver-pro-records.csv',csv,'text/csv;charset=utf-8')}
+function restoreBackup(e){const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!Array.isArray(x.records))throw Error('This file does not contain daily records.');const incoming=x.records.map(migrateRecord).filter(r=>r.date);const merged=new Map(records.map(r=>[r.date,r]));incoming.forEach(r=>merged.set(r.date,r));records=[...merged.values()].sort((a,b)=>a.date.localeCompare(b.date));vehicle=x.vehicle||vehicle;performance=x.performance||performance;persist();vehicleKeys.forEach(k=>$(k).value=vehicle[k]||0);render();alert('Backup restored. Existing dates were updated and other saved dates were kept.')}catch(err){alert('Could not restore backup: '+err.message)}e.target.value=''};reader.readAsText(file)}
+function deleteAll(){if(!confirm('Delete every daily record from this device? This cannot be undone unless you have a backup.'))return;records=[];persist();render();clearForm()}
+
+// Odometer camera + OCR
+let odoStream=null;
+async function startOdoCamera(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access requires HTTPS and a supported browser.');
+  odoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  const v=$('odoVideo');v.srcObject=odoStream;v.classList.remove('hidden');$('odoCapture').classList.remove('hidden');$('odoStop').classList.remove('hidden');
+  $('odoStatus').textContent='Camera ready. Keep the odometer display clear, then take a photo.';
+ }catch(e){$('odoStatus').textContent='Could not open camera: '+e.message+' You can choose a photo instead.'}
+}
+function stopOdoCamera(){if(odoStream){odoStream.getTracks().forEach(t=>t.stop());odoStream=null}$('odoVideo').classList.add('hidden');$('odoCapture').classList.add('hidden');$('odoStop').classList.add('hidden')}
+function captureOdo(){const v=$('odoVideo'),c=$('odoCanvas');if(!v.videoWidth){$('odoStatus').textContent='Camera is not ready yet.';return}c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);stopOdoCamera();recognizeOdo(c)}
+function readOdoImage(e){const f=e.target.files?.[0];if(!f)return;const img=new Image();img.onload=()=>{const c=$('odoCanvas'),max=1800,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);recognizeOdo(c);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f);e.target.value=''}
+async function recognizeOdo(canvas){
+ $('odoStatus').textContent='Reading the dashboard photo… This may take a little time on your laptop.';
+ try{
+  if(!window.Tesseract)throw new Error('OCR library could not load. Check your internet connection or enter the reading manually.');
+  const result=await Tesseract.recognize(canvas,'eng',{logger:m=>{if(m.status==='recognizing text')$('odoStatus').textContent='Reading image… '+Math.round((m.progress||0)*100)+'%'}});
+  const raw=result.data.text||'',matches=raw.match(/\d[\d, ]{2,8}(?:\.\d)?/g)||[];
+  const nums=matches.map(s=>Number(s.replace(/[ ,]/g,''))).filter(x=>Number.isFinite(x)&&x>=0&&x<2000000);
+  if(!nums.length)throw new Error('No clear kilometre number found. Try a sharper, closer photo or enter it manually.');
+  const chosen=nums.sort((a,b)=>b-a)[0];$('odoDetected').value=chosen;
+  $('odoStatus').textContent='Possible reading detected: '+chosen.toLocaleString()+' km. Please verify it against your dashboard before applying.';
+ }catch(e){$('odoStatus').textContent=e.message}
+}
+function applyOdoReading(){const val=Number($('odoDetected').value),target=$('odoTarget').value;if(!Number.isFinite(val)||val<0){alert('Enter or scan a valid odometer reading.');return}$(target).value=val;calculate();$('odoStatus').textContent='Applied '+val+' km to '+$('odoTarget').selectedOptions[0].text+'. Verify the daily result and save your record.'}
+// Keeta CSV importer: header matching is deliberately flexible; unknown formats are reported, not guessed.
+function csvParse(text){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];if(ch==='"'&&quoted&&next==='"'){cell+='"';i++}else if(ch==='"'){quoted=!quoted}else if(ch===','&&!quoted){row.push(cell);cell=''}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&next==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=''}else cell+=ch}
+ row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;
+}
+function keyNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function findCol(headers,terms){return headers.findIndex(h=>terms.some(t=>keyNorm(h).includes(t)))}
+function parseDateValue(v){
+ const s=String(v||'').trim();if(!s)return '';
+ if(/^\d{4}-\d{1,2}-\d{1,2}/.test(s))return s.slice(0,10);
+ const m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(m){let a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;let d,mo;if(a>12){d=a;mo=b}else{mo=a;d=b}return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+ const d=new Date(s);return Number.isNaN(d.getTime())?'':new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function importKeetaCSV(){
+ const file=$('keetaCsv').files?.[0];if(!file){$('importStatus').textContent='Choose a CSV file first.';return}
+ const reader=new FileReader();reader.onload=()=>{
+  try{
+   const rows=csvParse(String(reader.result||''));if(rows.length<2)throw Error('The CSV has no data rows.');
+   const h=rows[0],idx={date:findCol(h,['date','day','createdat','completedat']),orders:findCol(h,['orders','deliveries','completedorders','ordercount']),hours:findCol(h,['hours','onlinehours','workinghours','duration']),gross:findCol(h,['totalearning','totalincome','gross','earning','amount']),delivery:findCol(h,['deliveryfee','deliveryfees','basefee']),tips:findCol(h,['tip','tips']),attendance:findCol(h,['attendance']),experience:findCol(h,['experience','performanceincentive']),rewards:findCol(h,['reward','bonus','incentive']),deductions:findCol(h,['deduction']),distance:findCol(h,['distancekm','kilometers','kilometres','distance'])};
+   if(idx.date<0)throw Error('Could not identify a date column. Include a column named Date.');
+   let added=0,skipped=0;const map=new Map(records.map(r=>[r.date,r]));
+   rows.slice(1).forEach(line=>{
+    const get=k=>idx[k]>=0?String(line[idx[k]]??'').trim():'';
+    const date=parseDateValue(get('date'));if(!date){skipped++;return}
+    const num=k=>{const v=get(k).replace(/[,\sAED]/gi,'');const x=Number(v);return Number.isFinite(x)?x:0};
+    const r=map.get(date)||{date,orders:0,hours:0,startKm1:0,endKm1:0,startKm2:0,endKm2:0,economy:9,fuelPrice:3.16,parking:0,tolls:0,otherCost:0};
+    if(idx.orders>=0)r.orders=num('orders');if(idx.hours>=0)r.hours=num('hours');
+    if(idx.delivery>=0)r.delivery=num('delivery');
+    if(idx.tips>=0)r.tips=num('tips');
+    if(idx.attendance>=0)r.attendance=num('attendance');
+    if(idx.experience>=0)r.experience=num('experience');
+    if(idx.rewards>=0)r.rewards=num('rewards');
+    if(idx.deductions>=0)r.deductions=num('deductions');
+    if(idx.gross>=0&&idx.delivery<0){const parts=num('tips')+num('attendance')+num('experience')+num('rewards');r.delivery=Math.max(0,num('gross')-parts);r._importedGrossOnly=true}
+    const inc=incomeKeys.reduce((s,k)=>s+Number(r[k]||0),0);r.gross=inc;
+    if(idx.distance>=0){r.distance=num('distance');r.fuel=r.economy>0?r.distance/r.economy*r.fuelPrice:0}
+    r.expenses=Number(r.fuel||0)+Number(r.parking||0)+Number(r.tolls||0)+Number(r.otherCost||0);
+    r.net=r.gross-Number(r.deductions||0)-r.expenses;map.set(date,r);added++;
+   });
+   records=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date));persist();render();
+   $('importStatus').textContent=`Imported/updated ${added} date rows; skipped ${skipped}. Review imported amounts and save corrections if needed.`;
+  }catch(e){$('importStatus').textContent='Import failed: '+e.message}
+ };reader.readAsText(file);
+}
+function downloadSampleCSV(){const sample='Date,Orders,Hours,Total Earnings,Tips,Attendance Incentive,Experience Incentive,Deductions,Distance KM\n2026-12-24,12,8,150,5,20,10,0,110\n';download('keeta-import-sample.csv',sample,'text/csv;charset=utf-8')}
+
+$('reportMonth').value=monthNow;$('date').value=localISO();
+vehicleKeys.forEach(k=>$(k).value=Number(vehicle[k]||0));
+$('reportMonth').addEventListener('change',render);$('targetProfit').addEventListener('input',render);
+calculate();render();
+</script>
+</body>
+</html>
